@@ -1,0 +1,70 @@
+ИНСТРУКЦИЯ ПО ЗАПУСКУ ПРОЕКТА В WINDOWS ЧЕРЕЗ GIT BASH
+
+1. Установите Python 3.11 или новее и Git for Windows (в комплекте есть Git Bash).
+2. Распакуйте архив task-manager-api.zip.
+3. Откройте папку task-manager-api в Visual Studio Code.
+4. Откройте терминал Git Bash: Terminal → New Terminal, затем выберите Git Bash.
+   Все команды ниже вводятся в Git Bash, не в PowerShell.
+
+ПРОВЕРКА PYTHON
+
+py -3.11 --version
+
+Если команда py не найдена, выполните:
+
+python --version
+
+СОЗДАНИЕ ВИРТУАЛЬНОГО ОКРУЖЕНИЯ
+
+Если работает команда py:
+
+py -3.11 -m venv .venv
+
+Если py не найдена:
+
+python -m venv .venv
+
+АКТИВАЦИЯ ОКРУЖЕНИЯ В GIT BASH
+
+source .venv/Scripts/activate
+
+После активации в начале строки терминала появится (.venv).
+
+УСТАНОВКА ЗАВИСИМОСТЕЙ
+
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+
+ЗАПУСК СЕРВЕРА
+
+python -m uvicorn app.main:app --reload
+
+Не закрывайте терминал, пока сервер работает. Откройте браузер:
+Swagger UI: http://127.0.0.1:8000/docs
+Проверка состояния: http://127.0.0.1:8000/api/health
+
+Для остановки сервера нажмите Ctrl+C в Git Bash.
+
+ЗАПУСК ТЕСТОВ
+
+Откройте второе окно Git Bash в папке task-manager-api и выполните:
+
+source .venv/Scripts/activate
+python -m pytest -q
+
+Дополнительная проверка исходного кода:
+
+python -m compileall -q app tests
+
+ПОВТОРНЫЙ ЗАПУСК
+
+В дальнейшем виртуальное окружение заново создавать не нужно. Откройте Git Bash в папке проекта и выполните:
+
+source .venv/Scripts/activate
+python -m uvicorn app.main:app --reload
+
+База данных taskbox.db и таблицы создаются автоматически при первом запуске. При повторных запусках данные сохраняются.
+
+ЕСЛИ КОМАНДА PY НЕ РАБОТАЕТ
+
+Попробуйте вместо py использовать python при создании виртуального окружения. Если не работает и python, установите Python 3.11+ и убедитесь, что он добавлен в PATH.
